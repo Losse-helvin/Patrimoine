@@ -14,8 +14,7 @@
       ce fichier) : le lead ne part jamais sans numéro vérifié.
    4. Tracking limité aux utm_* et ltm_* (query ET fragment), mémorisés
       en sessionStorage et transmis au CRM et à Sheets.
-      VERSION 2 : aucun baliseur, aucun événement de mesure, et aucune
-      capture ni transmission d'identifiant clic (gclid, msclkid,
+      Aucune capture ni transmission d'identifiant clic (gclid, msclkid,
       wbraid, gbraid, fbclid, ttclid).
    5. Honeypot « website » silencieux : rempli = aucun envoi.
    6. Consentement RGPD explicite (case « consentement » = oui) exigé
@@ -41,7 +40,7 @@ var GT_CONFIG = {
 (function () {
   'use strict';
 
-  var VERSION = '2026-12-03-gestion-patrimoine-v2.1-sans-gtm';
+  var VERSION = '2026-12-14-gestion-patrimoine-v2.2';
   var forms = [].slice.call(document.querySelectorAll('form[data-ubepro-lead="1"]'));
   if (!forms.length) return;
 
@@ -469,10 +468,6 @@ var GT_CONFIG = {
     }).finally(function () { if (timer) window.clearTimeout(timer); });
   }
 
-  /* ===================== Aucun balisage =====================
-     Cette version ne pousse aucun événement : pas de conteneur de
-     balisage, pas d'identifiant clic transmis. */
-
   /* ===================== Validation ===================== */
   function validateFields(form, phoneEl) {
     var errors = [];
@@ -854,6 +849,7 @@ var GT_CONFIG = {
             localStorage.setItem('telephone', textValue(form, 'telephone'));
             localStorage.setItem('source', data.source || '');
           } catch (e) {}
+          try { if (window.lpGtmConsent) window.lpGtmConsent.lead(); } catch (e) {}
           showConfirmation(data);
           redirectAfterConfirmation();
         } else {
