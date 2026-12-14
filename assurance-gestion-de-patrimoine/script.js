@@ -75,7 +75,7 @@
 
   /* ---------- 5. CTA flottant : visible seulement quand le formulaire sort de l'écran ---------- */
   var floatCta = document.querySelector('.cta-float');
-  var card = document.querySelector('.lp-card');
+  var card = document.querySelector('.hero-v2__card');
   if (floatCta && card && 'IntersectionObserver' in window) {
     var ctaObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -98,38 +98,6 @@
   /* ---------- 4bis. Pied de page ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-
-  /* ---------- 6. Bascule du hero au 1er janvier ---------- */
-  /* Deux accroches sont dans le HTML : une accroche de préparation pour
-     2027 jusqu'au 31 décembre 2026, puis une proposition patrimoniale
-     evergreen à partir du 1er janvier 2027. Aucune promesse de réduction
-     d'impôt n'est liée à la date. Le script choisit la variante visible.
-     Les deux variantes restent dans le HTML pour les moteurs de recherche et
-     pour un test sans JavaScript : c'est le script qui choisit. */
-  var heroTitres = document.querySelectorAll('[data-hero-title]');
-  var heroChapeaux = document.querySelectorAll('[data-hero-lead]');
-  if (heroTitres.length && heroChapeaux.length) {
-    var annee = new Date().getFullYear();
-    var periode = annee >= 2027 ? 'nouvelle-annee' : 'fin-annee';
-    var afficher = function (elements, cle) {
-      for (var i = 0; i < elements.length; i++) {
-        var actif = elements[i].getAttribute('data-hero-' + (cle === elements ? '' : '') + '') ;
-        void actif;
-      }
-    };
-    void afficher;
-    var basculer = function (elements, attribut) {
-      for (var i = 0; i < elements.length; i++) {
-        var visible = elements[i].getAttribute(attribut) === periode;
-        if (visible) elements[i].removeAttribute('hidden');
-        else elements[i].setAttribute('hidden', '');
-      }
-    };
-    basculer(heroTitres, 'data-hero-title');
-    basculer(heroChapeaux, 'data-hero-lead');
-    // Repère pour le contrôle qualité et les tests.
-    document.documentElement.setAttribute('data-hero-periode', periode);
-  }
 
   /* ---------- 7. Bannière de consentement cookies ---------- */
   /* Reprise de la bannière de l'originale Comparateur Pro, aux couleurs de la
