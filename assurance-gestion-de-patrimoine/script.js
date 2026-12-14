@@ -73,25 +73,20 @@
 
   /* ---------- 4. Aucune mesure d'audience (version 2) ---------- */
 
-  /* ---------- 5. CTA flottant : visible seulement quand le formulaire sort de l'écran ---------- */
+  /* ---------- 5. CTA flottant sous le formulaire ---------- */
   var floatCta = document.querySelector('.cta-float');
   var card = document.querySelector('.hero-v2__card');
-  if (floatCta && card && 'IntersectionObserver' in window) {
-    var ctaObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        floatCta.classList.toggle('is-visible', !entry.isIntersecting && window.pageYOffset > 220);
-      });
-    }, { threshold: 0.12 });
-    ctaObserver.observe(card);
-    // Une fois la demande envoyée, l'incitation disparaît.
-    var formEl = document.querySelector('form[data-ubepro-lead="1"]');
-    if (formEl) {
-      new MutationObserver(function () {
-        if (formEl.getAttribute('data-submitted') === '1') {
-          floatCta.classList.remove('is-visible');
-          floatCta.hidden = true;
-        }
-      }).observe(formEl, { attributes: true, attributeFilter: ['data-submitted'] });
+  var formEl = document.querySelector('form[data-ubepro-lead="1"]');
+  if (floatCta && card) {
+    function updateFloatCta() {
+      var submitted = formEl && formEl.getAttribute('data-submitted') === '1';
+      floatCta.classList.toggle('is-visible', !submitted && card.getBoundingClientRect().bottom <= (header ? header.offsetHeight : 0));
+    }
+    window.addEventListener('scroll', updateFloatCta, { passive: true });
+    window.addEventListener('resize', updateFloatCta);
+    updateFloatCta();
+    if (formEl && 'MutationObserver' in window) {
+      new MutationObserver(updateFloatCta).observe(formEl, { attributes: true, attributeFilter: ['data-submitted'] });
     }
   }
 
