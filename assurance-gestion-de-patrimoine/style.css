@@ -655,6 +655,7 @@ a:hover { color: var(--blue-dark); }
 
 .band__cta { margin: 0; text-align: center; }
 .band__cta--spaced { margin-top: 24px; }
+.band__cta--photo { padding: 24px 0 0; }
 .btn-cta {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 26px;
