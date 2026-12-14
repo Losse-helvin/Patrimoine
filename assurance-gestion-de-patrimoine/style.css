@@ -205,16 +205,13 @@ a:hover { color: var(--blue-dark); }
   font-style: normal;
   color: #ffd84d;
 }
-/* Deux accroches de hero cohabitent dans le HTML (fin d'année / nouvelle
-   année) : script.js n'en montre qu'une. `[hidden]` doit gagner sur le
-   display par défaut, sinon les deux textes s'afficheraient. */
-.hero-copy [hidden] { display: none !important; }
 .hero-copy__lead {
   margin: 0 0 18px;
   font-size: 15.5px; line-height: 1.62;
   color: #e7eef8;
   max-width: 470px;
 }
+.hero-copy__lead strong { color: #ffd84d; font-weight: 700; }
 .hero-copy__list {
   list-style: none; margin: 0; padding: 0;
   display: grid; gap: 9px;
@@ -657,6 +654,7 @@ a:hover { color: var(--blue-dark); }
 .faq details p { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: var(--body); }
 
 .band__cta { margin: 0; text-align: center; }
+.band__cta--spaced { margin-top: 24px; }
 .btn-cta {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 26px;
