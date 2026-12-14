@@ -9,13 +9,10 @@
    2. Animations d'apparition très légères (IntersectionObserver),
       désactivées si prefers-reduced-motion.
    3. Défilement vers le formulaire avec compensation du header collant.
-   4. Version 2 sans balisage : aucun événement de mesure d'étape.
+   4. Aucun événement de mesure d’étape.
    5. Année du pied de page.
-   6. Bascule du hero au 1er janvier : accroche de préparation 2027 en fin
-      d'année, puis proposition patrimoniale evergreen à partir de 2027.
    7. Bannière de consentement cookies (cookie `user_cookie_preferences`,
-      365 jours). Aucun événement de mesure n'est émis, conformément
-      au contrat de la v2.
+      365 jours), synchronisée avec le consentement GTM.
    ===================================================================== */
 (function () {
   'use strict';
@@ -71,7 +68,7 @@
     });
   });
 
-  /* ---------- 4. Aucune mesure d'audience (version 2) ---------- */
+  /* ---------- 4. Aucun événement de mesure d’étape ---------- */
 
   /* ---------- 5. CTA flottant sous le formulaire ---------- */
   var floatCta = document.querySelector('.cta-float');
@@ -97,8 +94,7 @@
   /* ---------- 7. Bannière de consentement cookies ---------- */
   /* Reprise de la bannière de l'originale Comparateur Pro, aux couleurs de la
      v2. Le choix est enregistré dans `user_cookie_preferences` (365 jours),
-     cookie déjà lu par lead-handler.js. Aucune balise de mesure n'est appelée
-     ici : la v2 reste sans suivi. */
+     cookie déjà lu par lead-handler.js et par le gestionnaire GTM. */
   var COOKIE_NAME = 'user_cookie_preferences';
   var COOKIE_DAYS = 365;
 
@@ -123,7 +119,7 @@
     var brut = getCookie(COOKIE_NAME);
     if (!brut) return null;
     try {
-      var p = JSON.parse(brut);
+      var p = JSON.parse(decodeURIComponent(brut));
       return { essential: true, analytics: p.analytics === true, marketing: p.marketing === true };
     } catch (e) {
       return null;
@@ -136,11 +132,13 @@
       marketing: preferences.marketing === true
     };
     setCookie(COOKIE_NAME, encodeURIComponent(JSON.stringify(choix)), COOKIE_DAYS);
+    if (window.lpGtmConsent) window.lpGtmConsent.update(choix);
     fermerTout();
   }
 
   var cookieBanner = document.getElementById('content-cookie');
   var cookieModal = document.getElementById('content-cookie-modal');
+  var cookiePreferencesLink = document.getElementById('cookie-preferences-link');
   var acceptAllBannerBtn = document.getElementById('accept-all-banner-btn');
   var continueWithoutAcceptingBtn = document.getElementById('continue-without-accepting-btn');
   var managePreferencesBannerBtn = document.getElementById('manage-preferences-banner-btn');
@@ -192,6 +190,7 @@
       enregistrerPreferences({ analytics: false, marketing: false });
     });
     if (managePreferencesBannerBtn) managePreferencesBannerBtn.addEventListener('click', ouvrirModal);
+    if (cookiePreferencesLink) cookiePreferencesLink.addEventListener('click', function (event) { event.preventDefault(); ouvrirModal(); });
     if (savePreferencesModalBtn) savePreferencesModalBtn.addEventListener('click', function () {
       enregistrerPreferences(preferencesUI());
     });
